@@ -1,0 +1,91 @@
+/* Crossword page — uses the color tokens from site.css */
+.xw-section { padding-top: 16px; }
+.xw { --hl: #F2CE5E; --word: #D3DEE4; --cell-line: #45463A; position: relative; }
+
+/* Toolbar */
+.xw-toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin-bottom: 20px; }
+.xw-time { font-family: var(--display); font-variant-numeric: lining-nums tabular-nums; font-size: 1.25rem; font-weight: 500; color: var(--sage-dark); min-width: 56px; }
+.xw-saved { font-size: .85rem; color: var(--ink-soft); font-style: italic; flex: 1; }
+.xw-tools { display: flex; gap: 8px; margin-left: auto; }
+.xw-btn, .xw-menu__list button {
+  font-family: var(--display); text-transform: uppercase; letter-spacing: .14em; font-size: .82rem; font-weight: 500;
+  background: var(--paper); color: var(--sage-dark); border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 16px; cursor: pointer;
+}
+.xw-btn:hover, .xw-btn[aria-expanded="true"] { border-color: var(--burgundy); color: var(--burgundy); }
+.xw-menu { position: relative; }
+.xw-menu__list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 24px -12px rgba(69,70,58,.4); display: flex; flex-direction: column; min-width: 130px; padding: 4px; }
+.xw-menu__list[hidden] { display: none; }
+.xw-menu__list button { border: 0; border-radius: 4px; text-align: left; padding: 9px 12px; }
+.xw-menu__list button:hover { background: var(--cream); color: var(--burgundy); }
+
+/* Layout */
+.xw-main { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.xw-board { position: relative; }
+
+/* Current clue bar */
+.xw-bar { display: flex; align-items: center; gap: 12px; background: var(--word); border-radius: 4px; padding: 10px 6px; margin-bottom: 12px; min-height: 58px; cursor: pointer; user-select: none; }
+.xw-bar__num { font-weight: 700; color: var(--teal); white-space: nowrap; }
+.xw-bar__text { flex: 1; line-height: 1.35; color: var(--ink); }
+.xw-bar__prev, .xw-bar__next { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--teal); padding: 0 6px; }
+
+/* Grid */
+.xw-gridwrap { position: relative; }
+.xw-grid {
+  display: grid; grid-template-columns: repeat(var(--n), 1fr);
+  border: 2px solid var(--cell-line); background: var(--cell-line); gap: 1px;
+  aspect-ratio: 1; width: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.xw-cell { position: relative; background: #fff; cursor: pointer; container-type: inline-size; -webkit-tap-highlight-color: transparent; }
+.xw-cell--black { background: #2B2B28; cursor: default; }
+.xw-cell.is-word { background: var(--word); }
+.xw-cell.is-current { background: var(--hl); }
+.xw-num { position: absolute; top: 1px; left: 2px; font-family: Arial, Helvetica, sans-serif; font-size: 30cqw; line-height: 1; color: #222; pointer-events: none; }
+.xw-letter { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 14%; font-family: Arial, Helvetica, sans-serif; font-size: 62cqw; color: #111; text-transform: uppercase; pointer-events: none; }
+.xw-cell.is-right .xw-letter { color: #2F5D8A; }
+.xw-cell.is-revealed .xw-letter { color: #2F5D8A; }
+.xw-cell.is-revealed::after { content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 7px 7px 0; border-color: transparent var(--burgundy) transparent transparent; }
+.xw-cell.is-wrong::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--burgundy) calc(50% - 1px), var(--burgundy) calc(50% + 1px), transparent calc(50% + 1px)); pointer-events: none; }
+.is-solved .xw-cell:not(.xw-cell--black) .xw-letter { color: #2F5D8A; }
+
+/* Hidden input sits over the grid so phones open the keyboard */
+.xw-input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; caret-color: transparent; }
+.xw-help { font-size: .82rem; color: var(--ink-soft); text-align: center; margin: 12px 0 0; }
+
+/* Clue lists */
+.xw-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.xw-list { max-height: 640px; overflow-y: auto; position: relative; padding-right: 4px; }
+.xw-list h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: .14em; font-size: 1rem; font-weight: 500; color: var(--sage-dark); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin: 0 0 4px; position: sticky; top: 0; background: var(--cream); z-index: 1; }
+.xw-list ol { list-style: none; margin: 0; padding: 0; }
+.xw-list li { display: flex; gap: 10px; padding: 6px 8px; border-left: 6px solid transparent; cursor: pointer; font-size: .92rem; line-height: 1.4; border-radius: 2px; }
+.xw-list li:hover { background: var(--paper); }
+.xw-clue-num { font-weight: 700; min-width: 22px; text-align: right; }
+.xw-list li.is-filled { color: var(--ink-soft); }
+.xw-list li.is-filled .xw-clue-text { opacity: .7; }
+.xw-list li.is-active { background: var(--word); }
+.xw-list li.is-cross { border-left-color: var(--word); }
+
+/* Finished modal */
+.xw-modal { position: fixed; inset: 0; z-index: 80; background: rgba(42, 66, 72, .45); display: grid; place-items: center; padding: 16px; }
+.xw-modal[hidden] { display: none; }
+.xw-modal__card { background: var(--paper); border-radius: 6px; padding: 32px 28px; max-width: 380px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.xw-modal__card img { margin: 0 auto 12px; }
+.xw-modal__title { font-size: 2.2rem; text-transform: uppercase; letter-spacing: .05em; }
+
+@media (max-width: 960px) {
+  .xw-main { grid-template-columns: 1fr; gap: 24px; }
+  .xw-board { max-width: 600px; margin: 0 auto; width: 100%; }
+  .xw-bar { position: sticky; top: 64px; z-index: 10; }
+  .xw-list { max-height: none; overflow: visible; }
+  .xw-list h2 { position: static; }
+}
+@media (max-width: 560px) {
+  .xw-section { width: 100%; padding-inline: 8px; }
+  .xw-clues { grid-template-columns: 1fr; }
+  .xw-toolbar { gap: 8px; }
+  .xw-saved { order: 3; flex-basis: 100%; }
+  .xw-btn { padding: 6px 12px; }
+  .xw-cell.is-revealed::after { border-width: 0 5px 5px 0; }
+}
+
+.xw-back { margin: 4px 0 0; font-family: var(--display); text-transform: uppercase; letter-spacing: .14em; font-size: .82rem; }

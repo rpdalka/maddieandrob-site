@@ -1,0 +1,71 @@
+---
+layout: default
+title: Crossword
+slug: crossword
+description: "The Maddie & Rob wedding crossword — play it online."
+extra_css: /assets/css/crossword.css
+---
+{% include page-hero.html title="The Crossword" lede="Our wedding crossword, now playable online. Your progress saves on this device, so you can come back anytime." %}
+
+<p class="center xw-back"><a href="{{ '/extras/' | relative_url }}">← Back to Extras</a></p>
+
+<section class="container section xw-section">
+  <div id="xw" class="xw">
+    <div class="xw-toolbar">
+      <span class="xw-time" aria-label="Time">0:00</span>
+      <span class="xw-saved" role="status"></span>
+      <div class="xw-tools">
+        <div class="xw-menu">
+          <button type="button" class="xw-btn" data-action="menu" aria-expanded="false">Check</button>
+          <div class="xw-menu__list" hidden>
+            <button type="button" data-action="check" data-scope="square">Square</button>
+            <button type="button" data-action="check" data-scope="word">Word</button>
+            <button type="button" data-action="check" data-scope="puzzle">Puzzle</button>
+          </div>
+        </div>
+        <div class="xw-menu">
+          <button type="button" class="xw-btn" data-action="menu" aria-expanded="false">Reveal</button>
+          <div class="xw-menu__list" hidden>
+            <button type="button" data-action="reveal" data-scope="square">Square</button>
+            <button type="button" data-action="reveal" data-scope="word">Word</button>
+            <button type="button" data-action="reveal" data-scope="puzzle">Puzzle</button>
+          </div>
+        </div>
+        <button type="button" class="xw-btn" data-action="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="xw-main">
+      <div class="xw-board">
+        <div class="xw-bar" role="button" tabindex="-1" aria-live="polite">
+          <span class="xw-bar__prev" aria-label="Previous clue">‹</span>
+          <span class="xw-bar__num"></span>
+          <span class="xw-bar__text"></span>
+          <span class="xw-bar__next" aria-label="Next clue">›</span>
+        </div>
+        <div class="xw-gridwrap">
+          <div class="xw-grid" aria-label="Crossword grid"></div>
+          <input class="xw-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Type answers here" inputmode="text">
+        </div>
+        <p class="xw-help">Tap a square to start · tap again to switch direction · Tab or Enter for the next clue</p>
+      </div>
+
+      <div class="xw-clues">
+        <div class="xw-list xw-list--across"><h2>Across</h2><ol></ol></div>
+        <div class="xw-list xw-list--down"><h2>Down</h2><ol></ol></div>
+      </div>
+    </div>
+
+    <div class="xw-modal" hidden role="dialog" aria-modal="true">
+      <div class="xw-modal__card">
+        <img src="{{ '/assets/flowers/swag-02.webp' | relative_url }}" alt="" width="200">
+        <h2 class="xw-modal__title"></h2>
+        <p class="xw-modal__text"></p>
+        <button type="button" class="button">Back to the puzzle</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/crossword-data.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/crossword.js' | relative_url }}" defer></script>

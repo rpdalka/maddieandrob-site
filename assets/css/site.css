@@ -321,3 +321,7 @@ body.lightbox-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ── Extras ── */
+.extras__postcard { margin: 32px auto 0; }
+.extras__postcard img { width: 100%; box-shadow: 0 0 0 1px var(--line), 0 20px 40px -24px rgba(69,70,58,.45); }

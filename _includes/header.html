@@ -6,10 +6,10 @@
       <span class="visually-hidden">Menu</span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      {% assign nav_items = "/|Home,/the-day/|The Day,/photos/|Photos,/wedding-party/|Wedding Party" | split: "," %}
+      {% assign nav_items = "/|Home,/the-day/|The Day,/photos/|Photos,/extras/|Extras" | split: "," %}
       {% for item in nav_items %}
         {% assign parts = item | split: "|" %}
-        <a href="{{ parts[0] | relative_url }}"{% if page.url == parts[0] %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+        <a href="{{ parts[0] | relative_url }}"{% if page.url == parts[0] or parts[0] == "/extras/" and page.url == "/crossword/" %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
       {% endfor %}
       {% if site.posts.size > 0 %}
         <a href="{{ '/updates/' | relative_url }}"{% if page.url contains '/updates/' %} aria-current="page"{% endif %}>Updates</a>
