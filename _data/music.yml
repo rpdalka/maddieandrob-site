@@ -2,18 +2,18 @@
 # spotify: paste the song's Spotify link (Share → Copy Song Link).
 # If left "", the button opens a Spotify search for the song instead.
 moments:
-  - moment: "Mother–Son Dance"
+  - moment: "Mother & Son Dance"
     song: "Forever Young"
     artist: "Joan Baez"
-    spotify: ""
-  - moment: "Father–Daughter Dance"
+    spotify: "https://open.spotify.com/track/5q5UESTbbcTM1vEyheQA4u?si=d3569424d3e44669"
+  - moment: "Father & Daughter Dance"
     song: "Into the Mystic"
     artist: "Van Morrison"
-    spotify: ""
+    spotify: "https://open.spotify.com/track/3lh3iiiJeiBXHSZw6u0kh6?si=0fc16db3cf844871"
   - moment: "First Dance"
     song: "This Must Be the Place"
     artist: "Talking Heads"
-    spotify: ""
+    spotify: "https://open.spotify.com/track/6aBUnkXuCEQQHAlTokv9or?si=e91002d3a9034b60"
 
 # A Spotify playlist of the night (Share → Copy link to playlist). Leave "" to hide.
 playlist_url: ""
