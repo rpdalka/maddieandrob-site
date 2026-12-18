@@ -1,0 +1,17 @@
+{%- comment -%}
+  Finds every image inside one folder (not its thumbs/ subfolder).
+  Usage:  {% include collect-photos.html folder="/assets/photos/highlights/" %}
+  Sets:   photo_paths  — list of image paths, sorted by file name
+          thumb_index  — text listing every thumbnail that exists
+{%- endcomment -%}
+{%- assign cp_folder = include.folder -%}
+{%- assign cp_files = site.static_files | where_exp: "f", "f.path contains cp_folder" | sort: "path" -%}
+{%- assign photo_paths = "" | split: "" -%}
+{%- capture thumb_index -%}|{%- for f in cp_files -%}{%- if f.path contains "/thumbs/" -%}{{ f.path }}|{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- for f in cp_files -%}
+  {%- assign cp_ext = f.extname | downcase -%}
+  {%- if f.path contains "/thumbs/" -%}{%- continue -%}{%- endif -%}
+  {%- if cp_ext == ".jpg" or cp_ext == ".jpeg" or cp_ext == ".png" or cp_ext == ".webp" or cp_ext == ".gif" -%}
+    {%- assign photo_paths = photo_paths | push: f.path -%}
+  {%- endif -%}
+{%- endfor -%}

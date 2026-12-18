@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────────────────
+#  Site settings for maddieandrob.com
+#  Edit the values below, commit, and GitHub rebuilds the site
+#  in a minute or two. (Changes here are the one thing that
+#  needs a rebuild to show up — everything rebuilds on commit.)
+# ─────────────────────────────────────────────────────────────
+
+title: "Maddie & Rob"
+full_names: "Madison Barnes & Robert Dalka"
+description: "Remembering the wedding of Madison Barnes & Robert Dalka — June 13, 2026, The Gem Theatre, Detroit."
+url: "https://maddieandrob.com"
+baseurl: ""
+
+wedding_date: "June 13, 2026"
+venue_name: "The Gem Theatre"
+venue_city: "Detroit, Michigan"
+
+# Short welcome line shown under your names on the home page.
+welcome: "Thank you for celebrating with us. This little corner of the internet is where we're keeping the memories — the day, the photos, and what we've been up to since."
+
+# Link to your photographer's full online gallery (for full-resolution
+# downloads). Leave as "" to hide the button.
+photographer_gallery_url: "https://augustnysoncreative.pixieset.com/maddierobwedding/"
+photographer_gallery_label: "View & download the full gallery"
+photographer_name: "August Nyson Creative"
+photographer_url: "https://www.augustnyson.com/"
+
+# true  = ask search engines (Google etc.) not to list this site.
+#         Anyone with the link can still visit.
+# false = let it show up in search results.
+hide_from_search: false
+
+# Blog ("Updates") posts live at maddieandrob.com/updates/post-name/
+permalink: /updates/:title/
+
+markdown: kramdown
+plugins:
+  - jekyll-sitemap   # builds /sitemap.xml for search engines (built into GitHub Pages)
+exclude:
+  - tools
+  - README.md
+  - IMPLEMENTATION_GUIDE.md
+  - Gemfile
+  - Gemfile.lock

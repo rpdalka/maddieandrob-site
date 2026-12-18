@@ -1,0 +1,16 @@
+---
+layout: default
+title: Updates
+slug: updates
+description: "News and photos from Maddie & Rob, after the wedding."
+---
+{% include page-hero.html title="Updates" %}
+<section class="container section">
+  {% if site.posts.size > 0 %}
+  <div class="post-list">
+    {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="center">Nothing here yet — check back soon!</p>
+  {% endif %}
+</section>

@@ -1,0 +1,77 @@
+# Ceremony details for The Day page.
+officiant: "Harris Barnes"
+intro: >-
+  Our ceremony was held at the Gem Theatre and officiated by Maddie's brother, Harris.
+
+# Order of the ceremony, from the program.
+order:
+  - "Processional"
+  - "Welcome by officiant Harris Barnes"
+  - "Readings"
+  - "Vows"
+  - "Exchange of Rings"
+  - "Pronouncement of Marriage"
+  - "Recessional"
+
+# Readings. "text" is optional; leave a blank line between stanzas.
+readings:
+  - title: "The Irrational Season"
+    author: "Madeleine L'Engle"
+    reader: "Read by groomsman Max Dalka"
+    text: |
+      Ultimately there comes a time
+      when a decision must be made.
+      Ultimately two people who love each other must ask themselves
+      how much they hope for as their love grows and deepens,
+      and how much risk they are willing to take.
+
+      It is indeed a fearful gamble.
+      Because it is the nature of love to create,
+      a marriage itself is something which has to be created.
+      To marry is the biggest risk in human relations that a person can take.
+      If we commit ourselves to one person for life
+      this is not, as many people think, a rejection of freedom;
+      rather it demands the courage to move into all the risks of freedom,
+      and the risk of love which is permanent;
+      into that love which is not possession, but participation.
+
+      It takes a lifetime to learn another person.
+      When love is not possession, but participation,
+      then it is part of that co-creation
+      which is our human calling.
+
+  - title: "Les Misérables"
+    author: "Victor Hugo"
+    reader: "Read by bridesmaid Emma Barnes"
+    text: |
+      The future belongs to hearts even more than it does to minds.
+      Love, that is the only thing that can occupy and fill eternity.
+      In the infinite, the inexhaustible is requisite.
+
+      Love participates of the soul itself.
+      It is of the same nature.
+      Like it, it is the divine spark;
+      like it, it is incorruptible, indivisible, imperishable.
+      It is a point of fire that exists within us,
+      which is immortal and infinite,
+      which nothing can confine,
+      and which nothing can extinguish.
+      We feel it burning even to the very marrow of our bones,
+      and we see it beaming in the very depths of heaven.
+
+      What a grand thing it is to be loved!
+      What a far grander thing it is to love!
+      The heart becomes heroic,
+      by dint of passion.
+      It is no longer composed of anything but what is pure;
+      it no longer rests on anything that is not elevated and great.
+      An unworthy thought can no more germinate in it, than a nettle on a glacier.
+      The serene and lofty soul,
+      inaccessible to vulgar passions and emotions,
+      dominating the clouds and the shades of this world,
+      its follies, its lies, its hatreds, its vanities, its miseries,
+      inhabits the blue of heaven,
+      and no longer feels anything but profound and subterranean shocks of destiny,
+      as the crests of mountains feel the shocks of earthquake.
+      If there did not exist someone who loved,
+      the sun would become extinct.

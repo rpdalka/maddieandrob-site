@@ -1,0 +1,27 @@
+---
+layout: default
+slug: post
+---
+<article class="post">
+  <header class="post__header container">
+    <p class="eyebrow">{{ page.date | date: "%B %-d, %Y" }}</p>
+    <h1>{{ page.title }}</h1>
+  </header>
+  {% if page.cover %}
+  <figure class="post__cover container"><img src="{{ page.cover | relative_url }}" alt=""></figure>
+  {% endif %}
+  <div class="post__body prose container">
+    {{ content }}
+  </div>
+  {% if page.photos %}
+    {% capture post_folder %}/assets/photos/updates/{{ page.photos }}/{% endcapture %}
+    {% include collect-photos.html folder=post_folder %}
+    {% if photo_paths.size > 0 %}
+    <section class="container section">
+      {% include photo-grid.html group="post" label=page.title %}
+    </section>
+    {% endif %}
+  {% endif %}
+  <p class="center section"><a class="button button--ghost" href="{{ '/updates/' | relative_url }}">← All updates</a></p>
+</article>
+{% include lightbox.html %}

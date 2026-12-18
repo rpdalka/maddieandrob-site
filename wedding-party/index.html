@@ -1,0 +1,24 @@
+---
+layout: default
+title: Wedding Party
+slug: wedding-party
+description: "The friends and family who stood beside Maddie & Rob."
+---
+{% include page-hero.html title="Wedding Party" %}
+
+{% capture party_index %}|{% for f in site.static_files %}{% if f.path contains "/assets/images/party/" %}{{ f.name }}|{% endif %}{% endfor %}{% endcapture %}
+<section class="container section">
+  <div class="party">
+    {% for p in site.data.wedding_party %}
+    {% capture needle %}|{{ p.photo }}|{% endcapture %}
+    <article class="party__member">
+      {% if p.photo and party_index contains needle %}
+      <div class="party__photo"><img src="{{ '/assets/images/party/' | append: p.photo | relative_url }}" alt="{{ p.name }}" loading="lazy"></div>
+      {% endif %}
+      <p class="eyebrow">{{ p.role }}</p>
+      <h2>{{ p.name }}</h2>
+      {{ p.bio | markdownify }}
+    </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,19 @@
+# Special dances, in the order they happened.
+# spotify: paste the song's Spotify link (Share → Copy Song Link).
+# If left "", the button opens a Spotify search for the song instead.
+moments:
+  - moment: "Mother–Son Dance"
+    song: "Forever Young"
+    artist: "Joan Baez"
+    spotify: ""
+  - moment: "Father–Daughter Dance"
+    song: "Into the Mystic"
+    artist: "Van Morrison"
+    spotify: ""
+  - moment: "First Dance"
+    song: "This Must Be the Place"
+    artist: "Talking Heads"
+    spotify: ""
+
+# A Spotify playlist of the night (Share → Copy link to playlist). Leave "" to hide.
+playlist_url: ""

@@ -1,0 +1,12 @@
+{%- assign pc = include.post -%}
+<a class="post-card{% if include.featured %} post-card--featured{% endif %}" href="{{ pc.url | relative_url }}">
+  {%- if pc.cover -%}
+  <div class="post-card__image"><img src="{{ pc.cover | relative_url }}" alt="" loading="lazy"></div>
+  {%- endif -%}
+  <div class="post-card__body">
+    <p class="eyebrow">{{ pc.date | date: "%B %-d, %Y" }}</p>
+    <h3>{{ pc.title }}</h3>
+    <p>{{ pc.summary | default: pc.excerpt | strip_html | truncatewords: 40 }}</p>
+    <span class="post-card__more">Read more →</span>
+  </div>
+</a>

@@ -1,0 +1,142 @@
+---
+layout: default
+title: The Day
+slug: the-day
+description: "The order of the day, the ceremony, the menu and the music from Maddie & Rob's wedding."
+---
+{% include page-hero.html title="The Day" lede="Saturday, June 13, 2026 · The Gem Theatre" %}
+
+<nav class="subnav" aria-label="On this page">
+  <a href="#schedule">Schedule</a>
+  <a href="#ceremony">Ceremony</a>
+  <a href="#menu">Menu</a>
+  <a href="#music">Dances</a>
+  <a href="#venue">The Venue</a>
+  <a href="#vendors">Thank You To</a>
+</nav>
+
+<section class="container narrow section">
+  {% include section-title.html title="The Order of the Day" id="schedule" %}
+  <ol class="timeline">
+    {% for item in site.data.schedule %}
+    <li class="timeline__item">
+      <span class="timeline__dot timeline__dot--{% cycle 'burgundy', 'rose', 'blue', 'terracotta', 'teal' %}" aria-hidden="true"></span>
+      <p class="timeline__time">{{ item.time }}</p>
+      <h3>{{ item.title }}</h3>
+      {% if item.place %}<p class="timeline__place">{{ item.place }}</p>{% endif %}
+      {% if item.note %}<div class="timeline__note">{{ item.note | markdownify }}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% assign c = site.data.ceremony %}
+<section class="container narrow section">
+  {% include section-title.html title="The Ceremony" id="ceremony" %}
+  {% if c.intro %}<div class="prose center">{{ c.intro | markdownify }}</div>{% endif %}
+  {% if c.order.size > 0 %}
+  <ol class="order">
+    {% for step in c.order %}<li>{{ step }}</li>{% endfor %}
+  </ol>
+  {% endif %}
+  {% if c.readings.size > 0 %}
+  {% capture nl %}
+{% endcapture %}
+  {% assign stanza_break = nl | append: nl %}
+  <h3 class="subhead">Readings</h3>
+  <div class="readings">
+    {% for r in c.readings %}
+    <article class="card reading">
+      <h4>{{ r.title }}</h4>
+      {% if r.author %}<p class="reading__author">{{ r.author }}</p>{% endif %}
+      {% if r.reader %}<p class="reading__reader">{{ r.reader }}</p>{% endif %}
+      {% if r.text %}
+      <details class="reading__text">
+        <summary>Read the passage</summary>
+        {% assign stanzas = r.text | strip | split: stanza_break %}
+        {% for st in stanzas %}<p>{{ st | strip | newline_to_br }}</p>{% endfor %}
+      </details>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+{% assign m = site.data.menu %}
+<section class="container narrow section">
+  {% include section-title.html title="Dinner" id="menu" %}
+  <div class="menu-card">
+    {% if m.intro and m.intro != "" %}<p class="menu-card__intro">{{ m.intro }}</p>{% endif %}
+    {% for course in m.courses %}
+    <div class="menu-card__course">
+      <h3>{{ course.course }}</h3>
+      {% for d in course.dishes %}
+      <p class="menu-card__dish">{{ d.name }}</p>
+      {% if d.description and d.description != "" %}<p class="menu-card__desc">{{ d.description }}</p>{% endif %}
+      {% endfor %}
+    </div>
+    {% unless forloop.last %}<span class="menu-card__rule" aria-hidden="true">✦</span>{% endunless %}
+    {% endfor %}
+    {% if m.drinks.size > 0 %}
+    <span class="menu-card__rule" aria-hidden="true">✦</span>
+    <div class="menu-card__course">
+      <h3>To Drink</h3>
+      {% for d in m.drinks %}
+      <p class="menu-card__dish">{{ d.name }}</p>
+      {% if d.description and d.description != "" %}<p class="menu-card__desc">{{ d.description }}</p>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% assign mu = site.data.music %}
+<section class="container narrow section">
+  {% include section-title.html title="Special Dances" id="music" %}
+  <ul class="songs">
+    {% for s in mu.moments %}
+    <li class="card song">
+      <p class="eyebrow">{{ s.moment }}</p>
+      <h3>{{ s.song }}</h3>
+      <p class="song__artist">{{ s.artist }}</p>
+      {% if s.spotify and s.spotify != "" %}{% assign song_url = s.spotify %}{% else %}{% capture song_url %}https://open.spotify.com/search/{{ s.song | append: " " | append: s.artist | uri_escape }}{% endcapture %}{% endif %}
+      <a class="song__link" href="{{ song_url }}" target="_blank" rel="noopener">Listen on Spotify ↗</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if mu.playlist_url and mu.playlist_url != "" %}
+    {% assign embed = mu.playlist_url | replace: "open.spotify.com/", "open.spotify.com/embed/" | split: "?" | first %}
+    <div class="playlist">
+      <iframe title="Spotify playlist of the night" src="{{ embed }}" width="100%" height="380" frameborder="0" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  {% endif %}
+</section>
+
+<section class="container narrow section">
+  {% include section-title.html title="The Venue" id="venue" %}
+  <div class="venue">
+    <div class="card venue__card">
+      <h3>The Gem Theatre</h3>
+      <p>333 Madison St<br>Detroit, MI 48226</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=42.33756190,-83.04612000&query_place_id=ChIJJ8H9nC0tO4gRo-ORyKFihPM" target="_blank" rel="noopener">Open in Google Maps ↗</a></p>
+    </div>
+    <ul class="venue__facts">
+      <li><strong>Ceremony &amp; reception</strong> were both indoors at the Gem.</li>
+      <li><strong>Cocktail hour</strong> spilled out onto the patio, which stayed open all night.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="container narrow section">
+  {% include section-title.html title="Thank You To" id="vendors" %}
+  <ul class="vendors">
+    {% for v in site.data.vendors %}
+    <li class="vendor">
+      <p class="eyebrow">{{ v.role }}</p>
+      <p class="vendor__name">{% if v.url and v.url != "" %}<a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.name }}</a>{% else %}{{ v.name }}{% endif %}</p>
+      {% if v.instagram and v.instagram != "" %}<a class="vendor__ig" href="https://instagram.com/{{ v.instagram | remove: '@' }}" target="_blank" rel="noopener">@{{ v.instagram | remove: '@' }}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>

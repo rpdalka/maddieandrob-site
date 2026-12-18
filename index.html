@@ -1,0 +1,24 @@
+---
+layout: default
+slug: home
+---
+<section class="hero">
+  <img class="hero__swag" src="{{ '/assets/flowers/swag-02.webp' | relative_url }}" alt="" width="1600" height="652">
+  <h1 class="hero__names">Madison Barnes <span class="hero__amp">&amp;</span> Robert Dalka</h1>
+  <p class="hero__date">{{ site.wedding_date }} · {{ site.venue_name }} · {{ site.venue_city }}</p>
+  <p class="hero__welcome">{{ site.welcome }}</p>
+  <p class="hero__links">
+    <a class="button" href="{{ '/photos/' | relative_url }}">See the photos</a>
+    <a class="button button--ghost" href="{{ '/the-day/' | relative_url }}">Revisit the day</a>
+  </p>
+</section>
+
+<section class="container narrow section story">
+  <h2 class="section-heading">Our Story</h2>
+  {% for block in site.data.story %}
+  <article class="story__item">
+    <h3>{{ block.title }}</h3>
+    {{ block.body | markdownify }}
+  </article>
+  {% endfor %}
+</section>

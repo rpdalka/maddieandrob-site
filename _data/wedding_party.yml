@@ -1,0 +1,52 @@
+# photo: put a picture in assets/images/party/ and write its file name here.
+# If the file isn't there yet, a flower shows instead.
+
+- name: "Joowoon Choi"
+  role: "Maid of Honor"
+  photo: joowoon.jpg
+  bio: >-
+    Joowoon and Maddie crossed paths plenty of times in high school, but it wasn't
+    until they started carpooling their senior year that they really became close.
+    From French 5 and drama club to pancake mornings in Depot Park (iykyk), they
+    quickly became inseparable. Joowoon is Maddie's go-to for everything, but
+    especially for grabbing Aperol Spritzes and keeping up with the latest Love
+    Island drama. She truly is the Barnes' fourth child and secretly responsible
+    for getting Maddie & Rob together. We wouldn't be here without her!
+
+- name: "AC Bendle"
+  role: "Best Man"
+  photo: ac.jpg
+  bio: >-
+    AC and Rob met way back in elementary school and have been close friends ever
+    since. Over the years they've gone from meeting up at Rudy's market and
+    longboarding in Depot Park to taking trains and planes to visit each other
+    between Chicago and Detroit. AC is a lifelong friend who you can always count on.
+
+- name: "Emma Barnes"
+  role: "Bridesmaid"
+  photo: emma.jpg
+  bio: >-
+    Emma, Maddie's younger (and undeniably cooler) sister, has always been the one
+    to turn to for boy talk and Scooby-Doo marathons, both in childhood and today.
+    Though they didn't always see eye to eye growing up, Maddie and Emma have become
+    so much closer over the years, bonding over reality TV, their beloved cats and
+    all kinds of crafty projects. Maddie is so lucky to have a sister as kind as Emma!
+
+- name: "Max Dalka"
+  role: "Groomsman"
+  photo: max.jpg
+  bio: >-
+    Max is Rob's younger brother who has always looked up to him. He sees Rob as an
+    ideal role model. Growing up, they never got in fights and Max always knew when
+    to say, "you know what Rob? You're right!" Max is honored to be included in
+    this special day.
+
+- name: "Harris Barnes"
+  role: "Officiant"
+  photo: harris.jpg
+  bio: >-
+    Despite being six years apart, Maddie and Harris were close growing up playing
+    Littlest Pet Shop and choreographing dance routines with the neighbors. Harris
+    is excited to be the officiant, but don't ask him to define what that means.
+    Maddie and Rob are lucky to have someone so thoughtful to guide them through
+    the ceremony.

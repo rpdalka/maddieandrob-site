@@ -1,0 +1,18 @@
+{%- comment -%}
+  Draws a grid of the photos found by collect-photos.html.
+  Usage: {% include photo-grid.html group="ceremony" label="The Ceremony" limit=6 %}
+{%- endcomment -%}
+{%- assign pg_limit = include.limit | default: 100000 -%}
+<div class="photo-grid{% if include.layout %} photo-grid--{{ include.layout }}{% endif %}" data-gallery="{{ include.group }}">
+  {%- for p in photo_paths limit: pg_limit -%}
+    {%- assign pg_parts = p | split: "/" -%}
+    {%- assign pg_name = pg_parts | last -%}
+    {%- assign pg_dir = p | remove_first: pg_name -%}
+    {%- capture pg_thumb -%}{{ pg_dir }}thumbs/{{ pg_name }}{%- endcapture -%}
+    {%- capture pg_needle -%}|{{ pg_thumb }}|{%- endcapture -%}
+    {%- if thumb_index contains pg_needle -%}{%- assign pg_src = pg_thumb -%}{%- else -%}{%- assign pg_src = p -%}{%- endif -%}
+    <a class="photo" href="{{ p | relative_url | uri_escape }}" data-index="{{ forloop.index0 }}">
+      <img src="{{ pg_src | relative_url | uri_escape }}" alt="{{ include.label }} — photo {{ forloop.index }}" loading="lazy" decoding="async">
+    </a>
+  {%- endfor -%}
+</div>

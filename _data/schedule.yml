@@ -1,0 +1,22 @@
+# The order of the day, shown on The Day page. Add, remove or reorder freely.
+# "time" can be any text. "note" is optional and supports Markdown.
+
+- time: "4:30 pm"
+  title: "Guests Arrived"
+  note: "Everyone found their seats at the Gem — with free parking in the garage behind the building off Brush St."
+
+- time: "5:00 pm"
+  title: "Ceremony"
+  place: "The Gem Theatre"
+  note: "Harris officiated, and we said “I do.”"
+
+- time: "Following the ceremony"
+  title: "Cocktail Hour"
+  note: "Drinks inside and out on the patio, which stayed open the rest of the night."
+
+- time: "6:30 pm"
+  title: "Dinner"
+
+- time: "8:00 – 11:00 pm"
+  title: "Dancing"
+  note: "The dance floor opened, and didn't really close."

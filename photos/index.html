@@ -1,0 +1,47 @@
+---
+layout: default
+title: Photos
+slug: photos
+description: "Photos from Maddie & Rob's wedding at the Gem Theatre."
+---
+{% capture photo_lede %}Photos by <a href="{{ site.photographer_url }}" target="_blank" rel="noopener">{{ site.photographer_name }}</a>. Tap a photo to see it larger.{% endcapture %}
+{% include page-hero.html title="Photos" lede=photo_lede %}
+
+{%- comment -%} First pass: find which sections have photos, for the jump menu. {%- endcomment -%}
+{% assign live_sections = "" | split: "" %}
+{% for s in site.data.gallery %}
+  {% capture s_folder %}/assets/photos/{{ s.folder }}/{% endcapture %}
+  {% include collect-photos.html folder=s_folder %}
+  {% if photo_paths.size > 0 %}{% assign live_sections = live_sections | push: s %}{% endif %}
+{% endfor %}
+
+{% if site.photographer_gallery_url != "" %}<p class="center"><a class="button button--ghost" href="{{ site.photographer_gallery_url }}" target="_blank" rel="noopener">{{ site.photographer_gallery_label }} ↗</a></p>{% endif %}
+
+{% if live_sections.size > 0 %}
+<nav class="subnav subnav--sticky" aria-label="Photo sections">
+  {% for s in live_sections %}<a href="#{{ s.folder }}">{{ s.title }}</a>{% endfor %}
+</nav>
+
+{% for s in live_sections %}
+  {% capture s_folder %}/assets/photos/{{ s.folder }}/{% endcapture %}
+  {% include collect-photos.html folder=s_folder %}
+  <section class="gallery-section container{% if forloop.first %} gallery-section--first{% endif %}">
+    {% include section-title.html title=s.title id=s.folder %}
+    <p class="gallery-section__count">{{ photo_paths.size }} photo{% if photo_paths.size != 1 %}s{% endif %}</p>
+    {% include photo-grid.html group=s.folder label=s.title %}
+  </section>
+{% endfor %}
+{% else %}
+<section class="container section center">
+  <div class="card empty-state">
+    <h2>Photos coming soon</h2>
+    <p>We're picking our favorites. Check back shortly!</p>
+  </div>
+</section>
+{% endif %}
+
+{% if site.photographer_gallery_url != "" %}
+<p class="center section"><a class="button" href="{{ site.photographer_gallery_url }}" target="_blank" rel="noopener">{{ site.photographer_gallery_label }} ↗</a></p>
+{% endif %}
+
+{% include lightbox.html %}

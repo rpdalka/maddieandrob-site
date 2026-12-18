@@ -1,0 +1,28 @@
+# Photo sections, in the order they appear on the Photos page.
+# Each "folder" lives in assets/photos/. Drop photos into a folder and they
+# appear automatically, sorted by file name. A section with no photos is hidden,
+# so it's fine to leave unused ones here. Rename titles any way you like.
+
+- title: "Highlights"
+  folder: highlights
+  blurb: "A few of our very favorites."
+- title: "Getting Ready"
+  folder: getting-ready
+- title: "First Look"
+  folder: first-look
+- title: "The Ceremony"
+  folder: ceremony
+- title: "Portraits"
+  folder: portraits
+- title: "Wedding Party"
+  folder: wedding-party
+- title: "Family"
+  folder: family
+- title: "Cocktail Hour"
+  folder: cocktail-hour
+- title: "Dinner & Toasts"
+  folder: dinner
+- title: "Dancing"
+  folder: dancing
+- title: "The Details"
+  folder: details

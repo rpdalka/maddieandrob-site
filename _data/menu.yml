@@ -1,0 +1,24 @@
+# Dinner menu, from the printed menu card.
+intro: "Fresh baked rolls with butter"
+courses:
+  - course: "Salad"
+    dishes:
+      - name: "Mixed Greens"
+        description: "Carrot, cucumber, grape tomato, watermelon, radish, house vinaigrette"
+  - course: "Main Course"
+    dishes:
+      - name: "Char-Grilled Filet"
+        description: "with mushroom demiglace"
+      - name: "Pan Seared Halibut"
+        description: "with lemon citrus beurre blanc"
+      - name: "Whipped Potatoes & Fresh Seasonal Vegetables"
+        description: ""
+  - course: "Dessert"
+    dishes:
+      - name: "Marble Sheet Cake"
+        description: ""
+  - course: "Late Night"
+    dishes:
+      - name: "Chicken Tenders & Fries"
+        description: "with BBQ, ranch and ketchup"
+drinks: []
